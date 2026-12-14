@@ -1,0 +1,28 @@
+name: "🌱 實戰科目案例與魔改分享 (Case & Mod Share)"
+description: 分享你用這套技能做了什麼科目網站，以及自己魔改了哪些好用設計
+title: "[FR-CASE] "
+labels: ["showcase", "skill-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        非常歡迎分享你的實戰經驗或魔改版本！你遇到的真實學科需求與巧思，正是讓這套技能吸收養分、持續長大的關鍵。
+  - type: input
+    id: subject
+    attributes:
+      label: 套用的學科或考試主題
+      placeholder: "例如：微積分期中複習、統計學假設檢定、日文文法練習..."
+    validations:
+      required: true
+  - type: textarea
+    id: modifications
+    attributes:
+      label: 你對原本技能或模板做了哪些調整／魔改？
+      placeholder: "例如：新增了圖表題型、調整了動態換數邏輯、改寫了提示語氣..."
+    validations:
+      required: true
+  - type: textarea
+    id: takeaways
+    attributes:
+      label: 建議吸收進官方技能的核心經驗或成果連結（選填）
+      placeholder: "歡迎分享 GitHub 連結、螢幕截圖，或一句最想推薦原作者吸收的做法！"

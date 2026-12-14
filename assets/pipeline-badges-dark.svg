@@ -1,0 +1,21 @@
+<svg width="766" height="44" viewBox="0 0 766 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="使用步驟：01 放入講義與板書 → 02 核對範圍與藍圖 → 03 生成互動複習網站 → 04 自動品管開箱即用">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="12.5" font-weight="700">
+    <rect x="1" y="4" width="162" height="36" rx="8" fill="#2B1C14" stroke="#CA6F35" stroke-width="1.2" />
+    <text x="82" y="26" text-anchor="middle" fill="#ECA072">01 放入講義與板書</text>
+
+    <text x="178" y="26" text-anchor="middle" fill="#9FB0C3">→</text>
+
+    <rect x="193" y="4" width="162" height="36" rx="8" fill="#122930" stroke="#2C8B9F" stroke-width="1.2" />
+    <text x="274" y="26" text-anchor="middle" fill="#5DBACD">02 核對範圍與藍圖</text>
+
+    <text x="370" y="26" text-anchor="middle" fill="#9FB0C3">→</text>
+
+    <rect x="385" y="4" width="174" height="36" rx="8" fill="#18271A" stroke="#5E8F56" stroke-width="1.2" />
+    <text x="472" y="26" text-anchor="middle" fill="#8FBA88">03 生成互動複習網站</text>
+
+    <text x="574" y="26" text-anchor="middle" fill="#9FB0C3">→</text>
+
+    <rect x="589" y="4" width="174" height="36" rx="8" fill="#2C1922" stroke="#C46487" stroke-width="1.2" />
+    <text x="676" y="26" text-anchor="middle" fill="#E89BB6">04 自動品管開箱即用</text>
+  </g>
+</svg>

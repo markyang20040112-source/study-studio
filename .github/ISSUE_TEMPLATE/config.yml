@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 商業分析線上互動示範網站
+    url: https://markyang20040112-source.github.io/study-studio/
+    about: 直接在瀏覽器開啟實際產出的商業分析互動複習網站。
+  - name: 📖 專案首頁與技能說明 (README)
+    url: https://github.com/markyang20040112-source/study-studio#readme
+    about: 查看完整使用流程、雙模式架構與本機驗證指令。

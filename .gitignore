@@ -1,9 +1,40 @@
+# Operating System Files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Editor & IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Packaging artifacts (if any tools are added later)
 node_modules/
 dist/
 *.log
+
+# Temporary test outputs
+test_output/
+.temp/
+
+# Course materials & private local study assets (never commit to public repo)
+**/00_course_materials/
+00_course_materials/
 course_materials/
+
+# Local temporary tooling & inspiration scratchpad
 tools/
-__pycache__/
-*.pyc
+**/_pending_skill_inspirations.md
+
+# Local skill update timer & user backups
+.agents/skills/eduweb-generator/config/skill_state.json
+.agents/skills/eduweb-generator/.backup_*/

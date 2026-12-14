@@ -1,0 +1,75 @@
+<svg width="1120" height="265" viewBox="0 0 1120 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="互動學習網站生成技能與商業分析示範網站">
+  <defs>
+    <clipPath id="bannerClipLight">
+      <rect x="1" y="1" width="1118" height="263" rx="14" />
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="1118" height="263" rx="14" fill="#FFFFFF" />
+  <g clip-path="url(#bannerClipLight)">
+    <rect x="0" y="0" width="280" height="5" fill="#CA6F35" />
+    <rect x="280" y="0" width="280" height="5" fill="#2C8B9F" />
+    <rect x="560" y="0" width="280" height="5" fill="#5E8F56" />
+    <rect x="840" y="0" width="280" height="5" fill="#C46487" />
+  </g>
+  <rect x="1" y="1" width="1118" height="263" rx="14" stroke="#CBD5E1" stroke-width="1.5" />
+  <line x1="650" y1="28" x2="650" y2="237" stroke="#E2E8F0" stroke-width="1" />
+
+  <text x="40" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#0E5B6B">
+    STUDY STUDIO · AI LEARNING SITE SKILL &amp; DEMO
+  </text>
+  <text x="40" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="29" font-weight="800" fill="#0F172A">
+    互動學習網站生成技能
+  </text>
+  <text x="40" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="500" fill="#475569">
+    從實戰筆記出發的 AI 學習網站生成雛形，內附商業分析互動複習示範網站，
+  </text>
+  <text x="40" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="14" font-weight="500" fill="#475569">
+    陪你依序完成課綱核對、藍圖討論與自動品管，並在實戰中持續成長。
+  </text>
+
+  <!-- 4 Micro-Translucent Feature Pills -->
+  <g transform="translate(40, 185)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="122" height="32" rx="8" fill="#FFF3EA" stroke="#CA6F35" stroke-width="1.1" />
+    <text x="61" y="20" text-anchor="middle" fill="#97481B">教材邊界核對</text>
+
+    <rect x="132" y="0" width="122" height="32" rx="8" fill="#EBF7F9" stroke="#2C8B9F" stroke-width="1.1" />
+    <text x="193" y="20" text-anchor="middle" fill="#0E5B6B">藍圖協商設計</text>
+
+    <rect x="264" y="0" width="134" height="32" rx="8" fill="#F1F7EE" stroke="#5E8F56" stroke-width="1.1" />
+    <text x="331" y="20" text-anchor="middle" fill="#396032">內附線上示範站</text>
+
+    <rect x="408" y="0" width="122" height="32" rx="8" fill="#FFF0F5" stroke="#C46487" stroke-width="1.1" />
+    <text x="469" y="20" text-anchor="middle" fill="#8D3658">持續迭代成長</text>
+  </g>
+
+  <!-- Right Panel: Generation & Demo Pipeline -->
+  <g transform="translate(678, 28)">
+    <rect x="0" y="0" width="404" height="209" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="18" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#475569">
+      GENERATION &amp; DEMO PIPELINE
+    </text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+      <rect x="18" y="44" width="368" height="33" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="26" y="50" width="76" height="21" rx="6" fill="#FFF3EA" stroke="#CA6F35" stroke-width="1" />
+      <text x="64" y="64.5" text-anchor="middle" font-size="12" font-weight="700" fill="#97481B">核對範圍</text>
+      <text x="114" y="65" font-size="12" font-weight="600" fill="#475569">嚴守講義與板書定義，排除超綱</text>
+
+      <rect x="18" y="85" width="368" height="33" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="26" y="91" width="76" height="21" rx="6" fill="#EBF7F9" stroke="#2C8B9F" stroke-width="1" />
+      <text x="64" y="105.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0E5B6B">協商藍圖</text>
+      <text x="114" y="106" font-size="12" font-weight="600" fill="#475569">先確認階梯題型與互動再動工</text>
+
+      <rect x="18" y="126" width="368" height="33" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="26" y="132" width="76" height="21" rx="6" fill="#FFF0F5" stroke="#C46487" stroke-width="1" />
+      <text x="64" y="146.5" text-anchor="middle" font-size="12" font-weight="700" fill="#8D3658">網站交付</text>
+      <text x="114" y="147" font-size="12" font-weight="600" fill="#475569">免安裝純網頁，瀏覽器打開即用</text>
+    </g>
+
+    <rect x="18" y="170" width="368" height="26" rx="6" fill="#F1F7EE" stroke="#5E8F56" stroke-width="1" />
+    <text x="202" y="187" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="12" font-weight="700" fill="#396032">
+      ✓ 內含首個線上實戰成品：商業分析互動複習網站
+    </text>
+  </g>
+</svg>

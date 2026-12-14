@@ -1,0 +1,21 @@
+<svg width="812" height="44" viewBox="0 0 812 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workflow: 01 Feed Notes and Slides to 02 Align Scope and Plan to 03 Build Interactive Site to 04 Auto-Check and Launch">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="700">
+    <rect x="1" y="4" width="178" height="36" rx="8" fill="#FFF3EA" stroke="#CA6F35" stroke-width="1.2" />
+    <text x="90" y="26" text-anchor="middle" fill="#97481B">01 Feed Notes &amp; Slides</text>
+
+    <text x="194" y="26" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="209" y="4" width="172" height="36" rx="8" fill="#EBF7F9" stroke="#2C8B9F" stroke-width="1.2" />
+    <text x="295" y="26" text-anchor="middle" fill="#0E5B6B">02 Align Scope &amp; Plan</text>
+
+    <text x="396" y="26" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="411" y="4" width="186" height="36" rx="8" fill="#F1F7EE" stroke="#5E8F56" stroke-width="1.2" />
+    <text x="504" y="26" text-anchor="middle" fill="#396032">03 Build Interactive Site</text>
+
+    <text x="612" y="26" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="627" y="4" width="182" height="36" rx="8" fill="#FFF0F5" stroke="#C46487" stroke-width="1.2" />
+    <text x="718" y="26" text-anchor="middle" fill="#8D3658">04 Auto-Check &amp; Launch</text>
+  </g>
+</svg>

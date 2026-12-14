@@ -1,0 +1,34 @@
+name: "💡 技能優化與靈感建議 (Skill Feedback)"
+description: 提出教學引導流程、題庫設計、互動元件、驗證腳本或文件結構的改進想法
+title: "[FR-FLOW] "
+labels: ["enhancement", "skill-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝幫助這棵學習網站生成技能幼苗成長！分類代號與技能內建回報工具 `report_skill_feedback.py` 完全同步。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建議類別（對應技能內建 FR-* 分類）
+      options:
+        - "[FR-FLOW] 教材核對與藍圖協商流程"
+        - "[FR-PED] 題型階梯、教學法與防死背設計"
+        - "[FR-VIS] 互動元件與公式／介面排版"
+        - "[FR-CODE] 純前端模板與驗證腳本品質"
+        - "[FR-DOC] 技能文件與使用體驗"
+        - "[FR-BUG] 異常與防呆缺口"
+    validations:
+      required: true
+  - type: textarea
+    id: pain_point
+    attributes:
+      label: 觀察到的痛點或想新增的能力
+      placeholder: "描述你在生成哪一類學科網站時遇到不便，或希望補上什麼新功能..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 具體建議做法（選填）
+      placeholder: "若有偏好的流程、版型或測試案例，歡迎貼在這裡。"

@@ -50,7 +50,7 @@ def test_scope_and_rules():
     assert 'name: "單元六：不確定情況下之決策準則"' in q_code, "Unit 6 name must be '單元六：不確定情況下之決策準則'"
     assert "不確定決策準則與決策樹" not in q_code, "Obsolete '不確定決策準則與決策樹' still found in q_code!"
 
-    # Unit 3 Level 4 must have q-u3-l4-02 (企3B 楊亞恩作業 EX1 & EX2 Bayes' theorem only)
+    # Unit 3 Level 4 must have q-u3-l4-02 (企3B 課堂作業範例 EX1 & EX2 Bayes' theorem only)
     assert 'id: "q-u3-l4-02"' in q_code, "Missing q-u3-l4-02 in Unit 3!"
     assert "企3B 作業 EX1 & EX2" in q_code, "q-u3-l4-02 title must reference 企3B 作業 EX1 & EX2"
     assert "0.675" in q_code, "q-u3-l4-02 must include P(BS) = 0.675"

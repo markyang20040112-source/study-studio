@@ -1,101 +1,132 @@
-# 商業分析（BA）互動複習系統 — BA Study Studio
+**繁體中文** · [English](README.en.md)
 
-> **專案狀態**：🚀 已完整建置完成並通過測試  
-> **線上存儲庫**：`https://github.com/markyang20040112-source/study-studio.git`  
-> **核心架構**：純前端零構建單頁應用（Vanilla JS + CSS3 + KaTeX CDN），支援本機雙擊開啟、離線執行、平板與手機自適應排版、以及 GitHub Pages 一鍵部署。
+<p align="left">
+  <a href="https://markyang20040112-source.github.io/study-studio/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+      <img src="assets/banner-light.svg" alt="互動學習網站生成技能與商業分析示範網站" width="100%" />
+    </picture>
+  </a>
+</p>
 
----
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-badges-dark.svg" />
+    <img src="assets/pipeline-badges-light.svg" alt="使用步驟：01 放入講義與板書 → 02 核對範圍與藍圖 → 03 生成互動複習網站 → 04 自動品管開箱即用" />
+  </picture>
+</p>
 
-## 一、 系統亮點功能
+> 這是一棵從考前實戰經驗提煉出來的 **AI 互動學習網站生成技能幼苗**：把課堂講義、簡報與板書交給 AI，先對齊教學範圍與練習藍圖，再產出免安裝、打開瀏覽器就能刷題複習的專屬網站。倉庫內同時收錄第一個實戰成品「商業分析互動複習網站」，歡迎直接試用，也歡迎把你的學科經驗回饋給我們一起把它養大。
 
-1. **四層階梯式學習架構 + Level 0 觀念互動探索**：
-   - **Level 0 觀念探索**：商業情境 Why this matters 起手式、公式視覺拆解、觀念快速 Checkpoint。
-     - 包含 **SMC vs Jaccard 雙 0 實驗器**（直觀呈現海量未買項目使 SMC 虛高 0.99 的過程，體悟「拿掉 a」的精髓）。
-     - 包含 **板書標準百分位數動態尺規**（依課堂板書 $L_x = \frac{x}{100}(n-1)+1$ 與線性內插動態游標展示）。
-     - 包含 **決策準則心態視覺化矩陣**（Maximax, Maximin, Laplace, Minimax Regret 聚焦點亮光圈）。
-   - **Level 1 觀念核心選擇題**：100% 選擇題，配備「干擾項深度對比反饋」（選錯立即指出觀念盲點）。
-   - **Level 2 基礎手算快打題**：附「Given Data 獨立卡片」（加大等寬粗體字型），單公式直代，支援輸入容許誤差。
-   - **Level 3 綜合進階實戰題**：貝氏定理條件更新、LP 極小化圖解求頂點與超額變數、敏感度斜率夾擠、機會損失矩陣。
-   - **Level 4 作業魔王題型變形題**：科學園區三廠區公平限水比例限制式建模（連比例交叉相乘化為標準線性約束）、LP 軸截距敏感度反推、作業 1107 題三四策略報酬矩陣四準則綜合求解、企3B 作業兩階段分店試驗貝氏定理全機率逆向更新（決策樹與 EVSI 超綱嚴格排除）。
+**[▶ 立即開啟線上示範網站：商業分析互動複習系統](https://markyang20040112-source.github.io/study-studio/)**（免註冊、免安裝，打開瀏覽器即可練習）
 
-2. **防死背與自適應刷題機制**：
-   - **動態參數隨機化引擎 (Dynamic Parameter Randomization)**：手算打底題提供「🎲 換一組數字」功能，動態微調參數，防止死背答案數字。
-   - **通用符號虛擬晶片 (Universal Symbol Palette)**：提供豐富符號晶片點擊輸入，防止選項洩漏答案。
-   - **選項隨機洗牌 (Option Shuffling)**：選擇題每次進入隨機洗牌選項順序。
-   - **誠實引導機制 (Progressive Hints)**：點擊「💡 提示公式 (Peek Formula)」自動將該題標記為 🟡（需加強）。
-
-3. **三色掌握度追蹤與備份 (HTML5 LocalStorage)**：
-   - ⚪ **未作答 (Unattempted)**
-   - 🟡 **需加強 (Review Needed)**（答錯、看提示或點擊書籤 ★）
-   - 🟢 **已精通 (Mastered)**（初次未看提示直接答對）
-   - 全單元掌握度條狀圖、全域環形精通百分比、進度 JSON 備份匯出與匯入。
-
-4. **衝刺救急與弱點專攻模式**：
-   - 🎯 **弱點清剿模式 (Focus Weakness Mode)**：一鍵篩選並連續推播所有 🟡 錯題。
-   - ⚡ **考前衝刺救急包 (Quick Cram Mode)**：進考場前 30 分鐘，一鍵彙整所有卡關錯題對應之核心速記口訣與必背公式。
+[實戰示範畫面](#showcase) · [這個技能怎麼運作](#workflow) · [成長中的幼苗與回饋進化](#roadmap) · [本機開啟與進階說明](#more)
 
 ---
 
-## 二、 檔案結構說明
+<a id="showcase"></a>
+## 實戰示範畫面一覽
 
+以下是透過這套技能產出的第一個真實作品——**商業分析互動複習網站**的實際畫面：
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/showcase/01-concept-explorer.png" alt="觀念探索互動實驗器與動態尺規" width="100%" />
+      <br />
+      <strong>觀念互動探索實驗器</strong>：先用拖動實驗器與動態視覺尺規看懂公式原理，再進階做題，不靠死記硬背。
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/showcase/02-practice-dynamic.png" alt="Given Data 獨立卡片與動態換數手算練習" width="100%" />
+      <br />
+      <strong>動態換數手算練習</strong>：把題目已知條件整理成獨立卡片，點擊「換一組數字」就能重新生成題目數據防死背。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/showcase/03-quick-cram.png" alt="考前衝刺救急包錯題整理彈窗" width="100%" />
+      <br />
+      <strong>考前衝刺救急包</strong>：自動彙整所有答錯或看過提示的弱點題目，考前打開一頁複習核心口訣與必背公式。
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/showcase/04-mastery-dashboard.png" alt="學習戰力分析儀表板與三色掌握度進度條" width="100%" />
+      <br />
+      <strong>三色掌握度與戰力分析</strong>：即時統計「已精通 / 需加強 / 未作答」分佈，所有進度自動存在瀏覽器並支援匯出備份。
+    </td>
+  </tr>
+</table>
+
+---
+
+<a id="workflow"></a>
+## 這個技能怎麼把講義變成互動學習網站？
+
+* **嚴守課堂板書與考試範圍**：AI 吸收投影片與筆記時會先比對授課定義，主動排除超綱內容與衝突寫法，不讓複習網站教錯重點。
+* **先確認藍圖，再開始製作網站**：不會一拿到教材就盲目動手，而是先和你對齊單元順序、題型難度階梯與互動元件構想，確認後才產出網站。
+* **從觀念理解到動態換數防死背**：網站拆成「觀念探索 → 觀念選擇 → 手算快打 → 綜合實戰 → 魔王應用」階梯節奏，並提供隨機換數與錯題盲點回饋，確保每次練習都是真懂。
+* **交付前自動完成品質檢查**：產出的網站完全不需要複雜的後端環境或註冊登入，並會在交付前自動檢查數學公式排版、數值輸入容錯與隨機題目穩定度。
+
+---
+
+<a id="roadmap"></a>
+## 成長中的幼苗：三大進化與回饋機制
+
+這個倉庫最初是為了趕在考前快速複習而實作，再請 AI 整理出初版經驗技能——它還是一棵持續成長的「幼苗」，非常需要跨學科的實戰回饋來一起打磨得更成熟：
+
+* **開放三種 GitHub 回饋通道**：無論是教學流程建議、排版異常回報，還是你把這套技能套用到其他科目或自己魔改出的好設計，都歡迎直接到 [**Issues**](https://github.com/markyang20040112-source/study-studio/issues) 分享給我們。
+* **定期自動檢查與無損更新**：技能內建每季定期檢查更新機制，在徵詢同意後進行無損升級，更新前會自動備份本機修改，且絕不會覆蓋你自己的講義或已產出的網站。
+* **作業不打斷的自動優化系統**：在實際使用技能製作網站的過程中，發現任何痛點都能先靜默暫存於清單中不打斷作業；等網站完成交付後，再決定要升級本機技能或一鍵回報回上游倉庫。
+
+---
+
+<a id="more"></a>
+<details>
+<summary>想在本機開啟示範網站、啟用這套 AI 技能，或查看資料夾與指令說明？</summary>
+
+### 1. 本機開啟示範網站
+
+```bash
+git clone https://github.com/markyang20040112-source/study-studio.git
+cd study-studio
 ```
-ba-study-studio/
-│
-├── index.html                  # 應用程式單頁主框架 (SPA Layout)
-│
-├── css/
-│   ├── main.css                # 核心主題色變數 (Slate/Indigo/Emerald)、雙欄排版 (>=1024px)、48px 觸控熱區
-│   ├── components.css          # 按鈕、掌握度徽章、Given Data 卡片、選擇題選項、符號工具列、彈窗
-│   └── math.css                # KaTeX 數學公式容器、百分位數動態尺規軸、決策準則聚焦點亮樣式
-│
-├── js/
-│   ├── app.js                  # 狀態管理、DOM 渲染、Level 0 互動微元件、作答判斷、救急包與儀表板
-│   ├── storage.js              # HTML5 localStorage (BA_STUDY_PROGRESS_V1) 讀寫、掌握度統計、JSON 備份
-│   └── questions.js            # 完整題庫資料庫 (含 6 大單元 Level 1-4 全部題目與動態隨機生成器)
-│
-├── EXAM_KNOWLEDGE_BASE.md      # 考試核心知識庫完整歸納（含官方筆誤勘誤）
-├── QUESTION_BANK_LEVEL1_TO_4.md # 四層題庫與步驟詳解 (共56題)
-├── WEB_APP_BLUEPRINT.md        # 系統藍圖規格書 (含最新 6.7 互動與輸入規格)
-├── course_materials/           # 原始教材歸檔（投影片、作業、筆記照片、PDF講義）
-│
-├── README.md                   # 專案介紹與部署指引
-└── .gitignore                  # Git 忽略檔
+
+下載後直接以瀏覽器打開以下檔案即可離線練習，不需安裝任何額外軟體：
+
+```text
+generated_studios/20261106_商業分析計算題複習系統/02_web_studio/index.html
 ```
 
----
+### 2. 啟用 AI 學習網站生成技能
 
-## 三、 本地啟動與部署指引
+將本倉庫克隆至工作區後，AI 代理程式會自動讀取 `.agents/skills/eduweb-generator/SKILL.md` 進入流程；你只需要提供自己的課程講義、簡報或筆記並說：「我想做一個這門課的互動複習網站」，就會先引導核對範圍與藍圖，再產出歸檔於 `generated_studios/` 的專屬網站。
 
-### 3.1 本地預覽測試
+### 3. 檢查技能更新與回報優化經驗
 
-本系統為純靜態網頁，無需安裝 Node.js 或執行任何 `npm build`。
+```bash
+# 檢查上游是否有新版本（預設每季檢查一次，--force 可立即檢查；--apply 經備份後無損更新）
+python .agents/skills/eduweb-generator/scripts/check_skill_updates.py --check-only --force
 
-- **方法一（直接開啟）**：雙擊 `index.html` 即可在任一瀏覽器（Chrome、Edge、Safari）開啟作答。
-- **方法二（本地 HTTP 伺服器）**：
-  ```bash
-  # Python 啟動（推薦）
-  python -m http.server 8000
-  
-  # 或使用 npx
-  npx serve .
-  ```
-  瀏覽器打開 `http://localhost:8000` 即可訪問。
+# 將暫存靈感或回饋直接送往 GitHub Issues（支援 gh CLI、匿名 Webhook 與預填網址三通道）
+python .agents/skills/eduweb-generator/scripts/report_skill_feedback.py --file generated_studios/_pending_skill_inspirations.md --category FR-FLOW
+```
 
-### 3.2 部署至 GitHub Pages
+> 若想啟用免登入 GitHub 的匿名 Webhook 通道，可參考 `.agents/skills/eduweb-generator/scripts/apps_script_webhook_template.gs` 部署自己的轉發端點，並將網址填入 `.agents/skills/eduweb-generator/config/skill_config.json`。
 
-1. 提交所有檔案至本地 Git：
-   ```bash
-   git add .
-   git commit -m "feat: complete interactive BA study studio web application"
-   ```
-2. 推送至 GitHub 遠端倉庫：
-   ```bash
-   git remote add origin https://github.com/markyang20040112-source/study-studio.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. 啟用 GitHub Pages：
-   - 進入 GitHub 專案頁面 $\to$ `Settings` $\to$ `Pages`。
-   - 在 `Build and deployment` 下的 `Source` 選擇 `Deploy from a branch`。
-   - Branch 選擇 `main`，資料夾選擇 `/ (root)`，點擊 `Save`。
-   - 約 30 秒至 1 分鐘後，即可透過 `https://markyang20040112-source.github.io/study-studio/` 在手機與平板上隨時刷題！
+### 4. 倉庫目錄概覽與自動化驗證
+
+```text
+study-studio/
+├── .agents/skills/eduweb-generator/    # AI 學習網站生成技能核心（規範、模板、更新與回報腳本、品質檢查）
+├── .github/                            # Issue 表單範本、示範網站 Pages 部署與品質 CI 工作流
+├── assets/                             # 門面橫幅、流程徽章、作品集封面與實戰畫面截圖
+├── generated_studios/                  # 已生成之互動學習網站與規劃藍圖歸檔
+├── README.md / README.en.md            # 中英雙語專案說明
+└── LICENSE                             # MIT License
+```
+
+```bash
+# 執行生成技能品質驗證套件
+python .agents/skills/eduweb-generator/verification_harness/run_harness.py
+```
+
+</details>

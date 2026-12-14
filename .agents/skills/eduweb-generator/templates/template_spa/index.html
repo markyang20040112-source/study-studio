@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduWeb 互動學習工作站</title>
+  
+  <!-- KaTeX CDN (數學公式渲染，支援離線快取) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- 模組化 CSS 樣式表 -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/math.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 左側邊欄：進度看板與單元導覽 (寬度 >= 1024px 時固定左側) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <h1 class="brand-title">🎓 EduWeb Studio</h1>
+        <p class="brand-subtitle">智慧互動學習工作站</p>
+      </div>
+
+      <!-- 全域掌握度概覽卡片 -->
+      <div class="mastery-overview-card">
+        <div class="progress-ring-container">
+          <svg class="progress-ring" width="80" height="80">
+            <circle class="ring-bg" stroke="#e2e8f0" stroke-width="8" fill="transparent" r="32" cx="40" cy="40"/>
+            <circle class="ring-progress" id="globalProgressRing" stroke="#10b981" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" fill="transparent" r="32" cx="40" cy="40"/>
+          </svg>
+          <span class="ring-percentage" id="globalPercentageText">0%</span>
+        </div>
+        <div class="overview-stats">
+          <div class="stat-line">已精通：<strong id="statMasteredCount" class="text-emerald">0</strong> 題</div>
+          <div class="stat-line">需加強：<strong id="statReviewCount" class="text-amber">0</strong> 題</div>
+          <div class="stat-line">總題數：<strong id="statTotalCount">0</strong> 題</div>
+        </div>
+      </div>
+
+      <!-- 單元選擇導覽清單 -->
+      <nav class="unit-nav" id="unitNav" aria-label="學習單元清單">
+        <!-- 由 JS 動態生成單元按鈕 -->
+      </nav>
+
+      <!-- 快捷衝刺功能按鈕組 -->
+      <div class="quick-modes">
+        <button id="btnWeaknessMode" class="btn btn-warning btn-block" title="篩選並連續練習所有錯題">🎯 弱點清剿模式</button>
+        <button id="btnCramMode" class="btn btn-accent btn-block" title="考前快速瀏覽核心公式與勘誤清單">⚡ 考前救急包</button>
+      </div>
+
+      <!-- 本地備份與匯出匯入 -->
+      <div class="backup-tools">
+        <button id="btnExportProgress" class="btn-link">📥 匯出進度</button>
+        <label for="importFile" class="btn-link" style="cursor: pointer;">📤 匯入進度</label>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <main class="main-content" id="mainContent">
+      <!-- 頂部五級階梯導航 Tab -->
+      <header class="level-header">
+        <nav class="level-tabs" id="levelTabs" role="tablist">
+          <button class="level-tab active" data-level="0" role="tab" aria-selected="true">Level 0 觀念探索</button>
+          <button class="level-tab" data-level="1" role="tab" aria-selected="false">Level 1 核心選擇</button>
+          <button class="level-tab" data-level="2" role="tab" aria-selected="false">Level 2 基礎手算</button>
+          <button class="level-tab" data-level="3" role="tab" aria-selected="false">Level 3 綜合進階</button>
+          <button class="level-tab" data-level="4" role="tab" aria-selected="false">Level 4 魔王挑戰</button>
+        </nav>
+      </header>
+
+      <!-- 題目與互動區動態容器 -->
+      <div class="content-viewport" id="contentViewport">
+        <!-- 由 JS 動態渲染題卡或 Level 0 互動探索微元件 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- 作答回饋彈窗 (Modal Dialog) -->
+  <div class="modal-overlay" id="feedbackModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header" id="modalHeader">
+        <h3 id="modalTitle">作答結果</h3>
+        <button class="btn-close" id="btnModalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- 動態注入回饋、步驟詳解與勘誤提示 -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btnModalNext">繼續挑戰下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 應用程式核心腳本 -->
+  <script src="js/storage.js"></script>
+  <script src="js/questions_template.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

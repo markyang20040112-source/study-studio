@@ -1,0 +1,39 @@
+name: "🐛 異常與防呆缺口回報 (Bug Report)"
+description: 回報公式渲染錯誤、輸入解析誤判、動態題庫異常或驗證腳本失敗
+title: "[FR-BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報異常！請簡單描述遇到的問題與發生階段，協助我們補齊防呆測試。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 發生問題的階段或模組
+      options:
+        - "Phase 1：教材吸收與邊界審查"
+        - "Phase 2：藍圖協商與提案"
+        - "Phase 3：純前端網站生成（HTML / CSS / JS / KaTeX）"
+        - "Phase 4：自動化驗證套件（run_harness.py）"
+        - "商業分析線上示範網站"
+        - "其他（含更新檢查 / 回報腳本）"
+    validations:
+      required: true
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: 實際發生的狀況
+      placeholder: "請說明看到了什麼異常、報錯訊息或畫面錯位（可直接貼上截圖）。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: 期待的正常表現
+      placeholder: "例如：輸入全形負號或分數時應能正常判題，或公式不應出現紅色報錯。"
+  - type: input
+    id: environment
+    attributes:
+      label: 執行環境（選填）
+      placeholder: "例如：Windows 11 / Python 3.12 / Edge"

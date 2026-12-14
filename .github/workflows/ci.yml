@@ -1,0 +1,43 @@
+name: Verification & Quality CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '0 2 1 1 *'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run EduWeb Generator Verification Harness
+        run: python .agents/skills/eduweb-generator/verification_harness/run_harness.py
+
+      - name: Run BA Study Studio Demo Tests
+        working-directory: generated_studios/20261106_商業分析計算題複習系統/02_web_studio
+        run: |
+          python tests/verify_app.py
+          python tests/test_math_balance.py
+
+      - name: Smoke Test Feedback & Update Scripts
+        run: |
+          python .agents/skills/eduweb-generator/scripts/report_skill_feedback.py --dry-run --category FR-FLOW --summary "CI smoke check" --text "smoke"
+          python .agents/skills/eduweb-generator/scripts/check_skill_updates.py --help
