@@ -37,3 +37,21 @@ body:
     attributes:
       label: 執行環境（選填）
       placeholder: "例如：Windows 11 / Python 3.12 / Edge"
+  - type: input
+    id: showcase_url
+    attributes:
+      label: 作品網站或優化後技能檔案連結（選填）
+      placeholder: "若有可重現問題或已修正的網址／倉庫，歡迎附上"
+  - type: input
+    id: contact
+    attributes:
+      label: 聯絡方式（選填）
+      placeholder: "例如：@your-github-id 或 name@example.com"
+  - type: dropdown
+    id: open_to_share
+    attributes:
+      label: 後續聯繫與分享意願（選填）
+      options:
+        - "願意提供優化後的技能檔或網站供原作者參考"
+        - "歡迎先在此 Issue 留言討論，再決定是否分享"
+        - "僅供本次回饋參考，暫不需後續聯繫"

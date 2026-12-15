@@ -35,8 +35,17 @@
 當網站已通過 `verification_harness/run_harness.py` 並交付使用者驗收後，讀取 `generated_studios/_pending_skill_inspirations.md` 列出所有靈感，詢問使用者：
 1. **升級本機技能庫**（進入 Step E2 → Step E3）。
 2. **一鍵回饋給原作者上游倉庫**（呼叫 [`../scripts/report_skill_feedback.py`](../scripts/report_skill_feedback.py) 送出至 `markyang20040112-source/study-studio` Issues，支援 `gh` CLI／匿名 Webhook／預填網址三通道）：
+   * **送出前必須先友善詢問以下 3 項選填問題（不強迫填寫，以免匿名送出後作者無法回頭請教）**：
+     1. 是否願意附上產出的網站或魔改後的技能連結？（`--showcase-url`）
+     2. 是否願意留下聯絡方式（例如 GitHub ID 或 Email），方便作者進一步請教？（`--contact`）
+     3. 若作者希望吸收參考，是否願意接受聯繫並分享優化後的技能檔或網站？（`--open-to-share yes|ask|no`）
    ```bash
-   python .agents/skills/eduweb-generator/scripts/report_skill_feedback.py --file generated_studios/_pending_skill_inspirations.md --category FR-FLOW
+   python .agents/skills/eduweb-generator/scripts/report_skill_feedback.py \
+     --file generated_studios/_pending_skill_inspirations.md \
+     --category FR-FLOW \
+     --showcase-url "<選填作品或魔改倉庫網址>" \
+     --contact "<選填聯絡方式>" \
+     --open-to-share ask
    ```
 3. **標記暫緩 `[DEFERRED]` 或捨棄**（保留於暫存檔或立即刪除）。
 

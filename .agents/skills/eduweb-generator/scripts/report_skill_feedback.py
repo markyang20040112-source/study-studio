@@ -39,6 +39,12 @@ CATEGORY_CODES: Dict[str, str] = {
     "FR-CASE": "實戰科目案例與魔改分享",
 }
 
+OPEN_TO_SHARE_LABELS: Dict[str, str] = {
+    "yes": "願意提供優化後的技能檔或網站供原作者參考",
+    "ask": "歡迎先在此 Issue 留言討論，再決定是否分享",
+    "no": "僅供本次回饋參考，暫不需後續聯繫",
+}
+
 
 def _skill_root() -> Path:
     return Path(__file__).resolve().parents[1]
@@ -274,10 +280,17 @@ def format_issue_markdown_body(
     target_files: str = "（見下方內容）",
     summary: Optional[str] = None,
     reporter_git_user: str = "",
+    contact: str = "",
+    showcase_url: str = "",
+    open_to_share: str = "",
 ) -> str:
     who = reporter_git_user or _detect_local_git_user()
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
     cat_desc = CATEGORY_CODES.get(category_code, "技能優化建議")
+    share_label = OPEN_TO_SHARE_LABELS.get(
+        str(open_to_share or "").strip().lower(),
+        "未填寫（可視情況於此 Issue 留言詢問）",
+    )
     lines = [
         "### 💡 EduWeb Studio Engine 技能優化與實戰回饋",
         "",
@@ -294,6 +307,12 @@ def format_issue_markdown_body(
         "### 詳細觀察與建議內容",
         "",
         raw_text.strip(),
+        "",
+        "### 🤝 作品分享與後續聯繫意願（選填）",
+        "",
+        f"- **作品網站／技能檔案連結**：{str(showcase_url or '').strip() or '未提供'}",
+        f"- **聯絡方式**：{str(contact or '').strip() or '未提供'}",
+        f"- **後續聯繫與分享意願**：{share_label}",
         "",
         "---",
         "_Sent via `eduweb-generator/scripts/report_skill_feedback.py`_",
@@ -314,6 +333,9 @@ def report_inspirations_to_github_issue(
     target_files: str = "（見下方內容）",
     webhook_url: Optional[str] = None,
     preferred_channel: str = "auto",
+    contact: str = "",
+    showcase_url: str = "",
+    open_to_share: str = "",
 ) -> Dict[str, object]:
     p = (
         Path(inspirations_path_or_text)
@@ -336,6 +358,9 @@ def report_inspirations_to_github_issue(
         target_files=target_files,
         summary=summary,
         reporter_git_user=reporter_git_user,
+        contact=contact,
+        showcase_url=showcase_url,
+        open_to_share=open_to_share,
     )
     resolved_webhook = webhook_url if webhook_url is not None else _load_webhook_url_from_config()
     if labels is not None:
@@ -360,7 +385,7 @@ def report_inspirations_to_github_issue(
             "title": issue_title,
             "webhook_configured": bool(resolved_webhook),
             "prefilled_url": prefilled_url,
-            "body_preview": issue_body[:500],
+            "body_preview": issue_body[:800],
         }
 
     errors: List[str] = []
@@ -422,6 +447,14 @@ def main() -> int:
     parser.add_argument("--category", "-c", default="FR-FLOW", choices=sorted(CATEGORY_CODES.keys()))
     parser.add_argument("--summary", "-s", default=None, help="Short one-line issue summary")
     parser.add_argument("--target-files", default="（見下方內容）", help="Target files or modules")
+    parser.add_argument("--contact", default="", help="Optional contact handle (e.g. GitHub ID or email)")
+    parser.add_argument("--showcase-url", default="", help="Optional demo site or modified skill repo URL")
+    parser.add_argument(
+        "--open-to-share",
+        default="",
+        choices=["", "yes", "ask", "no"],
+        help="Optional willingness to share modified skill/site (yes, ask, no)",
+    )
     parser.add_argument("--channel", default="auto", choices=["auto", "gh", "webhook", "url"])
     parser.add_argument("--dry-run", action="store_true", help="Format payload without submitting")
     parser.add_argument("--no-browser", action="store_true", help="Do not open browser on fallback URL")
@@ -439,6 +472,9 @@ def main() -> int:
         preferred_channel=args.channel,
         dry_run=args.dry_run,
         open_browser_fallback=not args.no_browser,
+        contact=args.contact,
+        showcase_url=args.showcase_url,
+        open_to_share=args.open_to_share,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

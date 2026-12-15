@@ -24,5 +24,24 @@ body:
   - type: textarea
     id: takeaways
     attributes:
-      label: 建議吸收進官方技能的核心經驗或成果連結（選填）
-      placeholder: "歡迎分享 GitHub 連結、螢幕截圖，或一句最想推薦原作者吸收的做法！"
+      label: 建議吸收進官方技能的核心經驗或心得（選填）
+      placeholder: "歡迎分享最想推薦原作者吸收的做法或實測心得！"
+  - type: input
+    id: showcase_url
+    attributes:
+      label: 作品網站或優化後技能檔案連結（選填）
+      placeholder: "例如：https://username.github.io/my-study-site/ 或 GitHub 倉庫連結"
+  - type: input
+    id: contact
+    attributes:
+      label: 聯絡方式（選填）
+      description: 方便原作者向您進一步請教實作細節或授權引用。
+      placeholder: "例如：@your-github-id 或 name@example.com"
+  - type: dropdown
+    id: open_to_share
+    attributes:
+      label: 後續聯繫與分享意願（選填）
+      options:
+        - "願意提供優化後的技能檔或網站供原作者參考"
+        - "歡迎先在此 Issue 留言討論，再決定是否分享"
+        - "僅供本次回饋參考，暫不需後續聯繫"

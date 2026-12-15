@@ -2,5 +2,5 @@
   "upstream_repo": "markyang20040112-source/study-studio",
   "upstream_branch": "main",
   "update_interval_days": 90,
-  "feedback_webhook_url": ""
+  "feedback_webhook_url": "https://script.google.com/macros/s/AKfycbyPyVcjfckw7-lS0fXqIE4_5ly46PbAGDTS2KSirdaF89iU91Z-2fK2aVI-fxnz_Cz7wQ/exec"
 }
